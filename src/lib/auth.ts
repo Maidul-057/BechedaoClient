@@ -39,6 +39,15 @@ export const auth = betterAuth({
     GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET
       ? { google: { clientId: GOOGLE_CLIENT_ID, clientSecret: GOOGLE_CLIENT_SECRET } }
       : {},
+  // Many people can share one mobile network address. The session and token calls run on every page
+  // load, so the default limit is too tight. Login still stops password guessing after ten quick tries.
+  rateLimit: {
+    customRules: {
+      "/get-session": false,
+      "/token": { window: 60, max: 600 },
+      "/sign-in/email": { window: 10, max: 10 },
+    },
+  },
   // Profile changes go through the Express API, which validates every field.
   disabledPaths: ["/update-user", "/change-password", "/change-email"],
 

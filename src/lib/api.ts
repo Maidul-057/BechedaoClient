@@ -13,14 +13,26 @@ export class ApiError extends Error {
 }
 
 let cached: { token: string; expiresAt: number } | null = null;
+let pending: Promise<string> | null = null;
 
 /** Call after login and logout, so one person's token is never used for another. */
 export function forgetToken() {
   cached = null;
+  pending = null;
 }
 
+/** A page makes several calls at once. They all share one token request. */
 async function getToken() {
   if (cached && cached.expiresAt > Date.now() + 30_000) return cached.token;
+  const request = (pending ??= requestToken());
+  try {
+    return await request;
+  } finally {
+    if (pending === request) pending = null;
+  }
+}
+
+async function requestToken() {
   const { data, error } = await authClient.token();
   if (!data?.token) {
     throw new ApiError(
