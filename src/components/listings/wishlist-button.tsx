@@ -32,7 +32,7 @@ export function WishlistButton({ listingId, className = "", withLabel }: { listi
           wishlist: isSaved ? old.wishlist?.filter((id) => id !== listingId) : [...(old.wishlist ?? []), listingId],
         },
       );
-      void queryClient.invalidateQueries({ queryKey: ["wishlist"] });
+      void queryClient.invalidateQueries({ queryKey: ["users"] });
       void queryClient.invalidateQueries({ queryKey: ["analytics"] });
     },
   });
