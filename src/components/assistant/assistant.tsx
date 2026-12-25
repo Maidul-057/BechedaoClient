@@ -36,7 +36,10 @@ export function Assistant() {
     onSuccess: ({ reply, listings }) => setMessages((old) => [...old, { role: "assistant", text: reply, listings }]),
   });
 
-  useEffect(() => endRef.current?.scrollIntoView({ block: "nearest" }), [messages, ask.isPending, ask.error]);
+  useEffect(() => {
+    // Braces matter: newer browsers return a promise here, and React would treat it as a cleanup function.
+    void endRef.current?.scrollIntoView({ block: "nearest" });
+  }, [messages, ask.isPending, ask.error]);
   useEffect(() => {
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
@@ -58,7 +61,7 @@ export function Assistant() {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        aria-label={isOpen ? "Close Bechedaw Assistant" : "Open Bechedaw Assistant"}
+        aria-label={isOpen ? "Close Bechedaw Assistant" : "Ask Assistant"}
         className="btn btn-primary fixed right-4 bottom-4 z-50 h-14 rounded-full px-5 shadow-lg sm:right-6 sm:bottom-6"
       >
         {isOpen ? <X className="size-6" aria-hidden /> : <MessageCircle className="size-6" aria-hidden />}

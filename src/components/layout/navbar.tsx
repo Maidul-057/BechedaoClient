@@ -137,7 +137,9 @@ function AccountMenu() {
       document.removeEventListener("keydown", close);
     };
   }, []);
-  useEffect(() => ref.current?.removeAttribute("open"), [pathname]);
+  useEffect(() => {
+    ref.current?.removeAttribute("open");
+  }, [pathname]);
 
   if (!session) return null;
   const { name, email, image, role } = session.user;
