@@ -80,7 +80,7 @@ export function MonthlyBars({ rows, series, format = plain, axisFormat = format 
           <Tooltip {...TOOLTIP} cursor={{ fill: "#f2f6f3" }} formatter={(value) => format(Number(value))} />
           {series.length > 1 && <Legend iconType="circle" iconSize={9} formatter={(text) => <span className="text-base-content">{text}</span>} />}
           {series.map(({ key, label }, i) => (
-            <Bar key={key} dataKey={key} name={label} fill={COLORS[i]} radius={[4, 4, 0, 0]} maxBarSize={32} />
+            <Bar isAnimationActive={false} key={key} dataKey={key} name={label} fill={COLORS[i]} radius={[4, 4, 0, 0]} maxBarSize={32} />
           ))}
         </BarChart>
       </ResponsiveContainer>
@@ -102,6 +102,7 @@ export function MonthlyLines({ rows, series, format = plain }: ChartProps) {
           <Legend iconType="circle" iconSize={9} formatter={(text) => <span className="text-base-content">{text}</span>} />
           {series.map(({ key, label }, i) => (
             <Line
+              isAnimationActive={false}
               key={key}
               type="monotone"
               dataKey={key}
@@ -127,7 +128,7 @@ export function RankedBars({ rows, series }: ChartProps) {
         <XAxis type="number" hide />
         <YAxis type="category" dataKey="name" {...AXIS} fontSize={13} stroke="#14231c" width={128} />
         <Tooltip {...TOOLTIP} cursor={{ fill: "#f2f6f3" }} />
-        <Bar dataKey={key} name={label} fill={COLORS[0]} radius={[0, 4, 4, 0]} barSize={18}>
+        <Bar isAnimationActive={false} dataKey={key} name={label} fill={COLORS[0]} radius={[0, 4, 4, 0]} barSize={18}>
           <LabelList dataKey={key} position="right" fill="#14231c" fontSize={13} />
         </Bar>
       </BarChart>

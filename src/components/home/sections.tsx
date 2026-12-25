@@ -166,7 +166,7 @@ export function Testimonials() {
   return (
     <section className="shell py-16">
       <SectionHeading title="What buyers say">Reviews from delivered orders.</SectionHeading>
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {data.slice(0, 6).map((review, i) => (
           <Reveal key={review._id} delay={(i % 3) * 0.06} className="h-full">
             <figure className="panel flex h-full flex-col p-6">
