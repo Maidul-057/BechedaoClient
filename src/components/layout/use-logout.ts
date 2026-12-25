@@ -16,6 +16,7 @@ export function useLogout() {
     forgetToken();
     queryClient.clear();
     // A full load, so no private page stays in the router cache.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign("/");
   };
 }

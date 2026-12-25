@@ -55,7 +55,7 @@ function ProfileForm({ account }: { account: Account }) {
     } as Values,
   });
   const save = useMutation({
-    mutationFn: async ({ isSeller: _, ...values }: Values) =>
+    mutationFn: async (values: Values) =>
       api<Account>("/users/me", {
         method: "PATCH",
         body: { ...values, ...(photo && { profileImage: await uploadImage(photo) }) },
