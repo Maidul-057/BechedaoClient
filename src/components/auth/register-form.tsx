@@ -1,18 +1,16 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
 import { ShoppingBag, Store } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { toast } from "sonner";
 import type { z } from "zod";
 import { Field, SubmitButton } from "@/components/ui/field";
 import { ImageInput } from "@/components/ui/image-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { api, forgetToken, uploadImage } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
+import { enter } from "@/lib/enter";
 import { registration } from "@/lib/validation";
 import { GoogleButton } from "./google-button";
 
@@ -24,8 +22,6 @@ const CHOICES = [
 type Values = Extract<z.infer<typeof registration>, { accountType: "sell" }> | z.infer<typeof registration>;
 
 export function RegisterForm({ sells, next }: { sells: boolean; next: string | null }) {
-  const router = useRouter();
-  const queryClient = useQueryClient();
   const [photo, setPhoto] = useState<File | null>(null);
   const [failure, setFailure] = useState("");
   const { register, handleSubmit, control, formState, setError } = useForm<Values>({
@@ -49,20 +45,18 @@ export function RegisterForm({ sells, next }: { sells: boolean; next: string | n
       return;
     }
     forgetToken();
-    queryClient.clear();
+    let photoNote = "";
     // The account exists now. If only the photo fails, say so and carry on.
     try {
       await api("/users/me", { method: "PATCH", body: { profileImage: await uploadImage(photo) } });
-      await authClient.getSession({ query: { disableCookieCache: true } });
-      authClient.$store.notify("$sessionSignal");
     } catch {
-      toast.warning("Your photo could not be saved. You can add it from Profile Settings.");
+      photoNote = " Your photo could not be saved. You can add it from Profile Settings.";
     }
-    toast.success(
-      values.accountType === "sell" ? "Account created. An admin will review your seller application." : "Welcome to Bechedaw.com!",
-    );
-    router.replace(values.accountType === "sell" ? "/dashboard/seller" : (next ?? "/dashboard/user"));
-    router.refresh();
+    if (values.accountType === "sell") {
+      await enter("/dashboard/seller", `Account created. An admin will review your seller application.${photoNote}`);
+    } else {
+      await enter(next ?? "/dashboard/user", `Welcome to Bechedaw.com!${photoNote}`);
+    }
   });
 
   return (

@@ -1,24 +1,19 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
 import { Field, SubmitButton } from "@/components/ui/field";
 import { PasswordInput } from "@/components/ui/password-input";
-import { forgetToken } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
+import { enter } from "@/lib/enter";
 import { dashboardHome } from "@/lib/format";
 import { GoogleButton } from "./google-button";
 
 const schema = z.object({ email: z.email("Enter a valid email address."), password: z.string().min(1, "Enter your password.") });
 
 export function LoginForm({ next }: { next: string | null }) {
-  const router = useRouter();
-  const queryClient = useQueryClient();
   const [failure, setFailure] = useState("");
   const { register, handleSubmit, formState } = useForm({ resolver: zodResolver(schema), defaultValues: { email: "", password: "" } });
 
@@ -33,12 +28,8 @@ export function LoginForm({ next }: { next: string | null }) {
       );
       return;
     }
-    forgetToken();
-    queryClient.clear();
-    toast.success(`Welcome back, ${data.user.name.split(" ")[0]}.`);
     const { role } = data.user as { role?: string };
-    router.replace(next ?? dashboardHome(role));
-    router.refresh();
+    await enter(next ?? dashboardHome(role), `Welcome back, ${data.user.name.split(" ")[0]}.`);
   });
 
   return (

@@ -2,9 +2,10 @@
 
 import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "motion/react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Toaster, toast } from "sonner";
 import { ApiError } from "@/lib/api";
+import { takeWelcome } from "@/lib/enter";
 
 export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(
@@ -21,6 +22,10 @@ export function Providers({ children }: { children: ReactNode }) {
         mutationCache: new MutationCache({ onError: (error) => void toast.error(error.message) }),
       }),
   );
+  useEffect(() => {
+    const welcome = takeWelcome();
+    if (welcome) toast.success(welcome);
+  }, []);
   return (
     <QueryClientProvider client={client}>
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
