@@ -72,6 +72,8 @@ Better Auth runs inside this app and keeps the session in a first-party cookie, 
 3. Set `CLIENT_URL` on the API to this site's exact URL and redeploy the API. CORS and token checks depend on it.
 4. For Google login, add `<site URL>/api/auth/callback/google` as a redirect URI in Google Cloud.
 
+The Vercel project is connected to this repository, so every push to `main` updates the live site.
+
 ## npm packages
 
 | Package | Used for |
