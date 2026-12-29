@@ -3,7 +3,7 @@
 A community marketplace for buying and selling pre-owned goods in Bangladesh. Anyone can sell something they no longer use, and buyers get listings that a person has checked, from sellers an admin has approved.
 
 - **Live site:** https://bechedaw-shop.vercel.app
-- **Live API:** https://bechedaw-shop-api.vercel.app
+- **Live API:** https://bechedaw-shop-api.onrender.com
 - **API repository:** https://github.com/Maidul-057/BechedaoServer
 
 ## Test accounts
